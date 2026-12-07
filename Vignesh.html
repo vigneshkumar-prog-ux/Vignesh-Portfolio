@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vignesh Kumar M – Full-Stack .NET Developer</title>
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#f2f7f6; --surface:#ffffff; --ink:#0f2329; --muted:#506a70; --line:#d3e0de; --accent:#0e7c7b; --accent-ink:#ffffff; --pulse:#d93b4b; --glow:rgba(14,124,123,.14);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0c1a1e; --surface:#13262b; --ink:#e6f2f1; --muted:#93b0b3; --line:#223c42; --accent:#4fd1c5; --accent-ink:#06191c; --pulse:#ff6b78; --glow:rgba(79,209,197,.16);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0c1a1e; --surface:#13262b; --ink:#e6f2f1; --muted:#93b0b3; --line:#223c42; --accent:#4fd1c5; --accent-ink:#06191c; --pulse:#ff6b78; --glow:rgba(79,209,197,.16);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Georgia,"Times New Roman",serif;overflow-x:hidden}
+h1,h2,h3,nav,.btn,.tag,.meta,.stat b{font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:900px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+nav{display:flex;gap:22px;justify-content:flex-end;padding:14px 0;font-size:15px}
+nav a{text-decoration:none;color:var(--muted);transition:color .2s}
+nav a:hover{color:var(--accent)}
+.progress{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:var(--pulse)}
+
+/* hero */
+.hero{position:relative;padding:84px 0 40px}
+.hero::before{content:"";position:absolute;inset:-40px -20% auto;height:420px;background:radial-gradient(ellipse at 30% 40%,var(--glow),transparent 65%);pointer-events:none}
+.hero>*{position:relative}
+h1{font-size:clamp(2.6rem,9vw,5.4rem);line-height:1;margin:0 0 22px;letter-spacing:-.03em}
+h1 span{display:inline-block;animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+h1 span:nth-child(2){animation-delay:.12s}h1 span:nth-child(3){animation-delay:.24s}
+.role{font:600 1.05rem "Trebuchet MS","Segoe UI",system-ui,sans-serif;color:var(--accent);margin:0 0 16px;min-height:1.6em}
+.role::after{content:"";display:inline-block;width:2px;height:1.1em;background:var(--pulse);margin-left:4px;vertical-align:-3px;animation:blink 1s steps(1) infinite}
+.lead{max-width:34em;color:var(--muted);font-size:1.15rem;margin:0 0 28px;animation:rise .8s .4s both}
+.btn{display:inline-block;padding:12px 24px;border-radius:8px;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:700;margin:0 10px 10px 0;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px var(--glow)}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.ecg{display:block;width:100%;height:110px;margin-top:36px}
+.ecg path{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.ecg .base{stroke:var(--line)}
+.ecg .beat{stroke:var(--pulse);stroke-dasharray:.22 1.3;stroke-dashoffset:.22;animation:beat 3.6s linear infinite;filter:drop-shadow(0 0 5px var(--pulse))}
+
+/* sections */
+section{padding:64px 0;border-top:1px solid var(--line)}
+h2{font-size:1.7rem;margin:0 0 26px;display:flex;align-items:center;gap:14px}
+h2::after{content:"";flex:1;height:1px;background:var(--line)}
+h3{margin:0 0 6px;font-size:1.15rem}
+.meta{color:var(--muted);font-size:.9rem;margin:0 0 12px}
+.stats{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-top:30px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px;border-top:3px solid var(--accent)}
+.stat b{display:block;font-size:2.1rem;line-height:1.1}
+.stat span{color:var(--muted);font-size:.92rem}
+
+.timeline{border-left:2px solid var(--line);padding-left:26px;position:relative}
+.timeline::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--pulse);box-shadow:0 0 0 0 var(--pulse);animation:ping 2s infinite}
+.timeline ul{margin:0;padding-left:20px}
+.timeline li{margin-bottom:9px}
+.edu{margin-top:30px}
+
+.projects{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.project{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;transition:transform .25s,border-color .25s,box-shadow .25s}
+.project:hover{transform:translateY(-6px);border-color:var(--accent);box-shadow:0 14px 30px var(--glow)}
+.project p{margin:0 0 12px;color:var(--muted);font-size:.97rem}
+.project ul{margin:0;padding-left:20px;font-size:.97rem}
+.project li{margin-bottom:6px}
+
+.tag{display:inline-block;font-size:.95rem;border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:6px 16px;margin:0 8px 10px 0;transition:background .2s,color .2s,transform .2s}
+.tag:hover{background:var(--accent);color:var(--accent-ink);transform:translateY(-2px)}
+footer{padding:40px 0 56px;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
+
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.js .rv.in{opacity:1;transform:none}
+
+@keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes beat{to{stroke-dashoffset:-1.3}}
+@keyframes blink{50%{opacity:0}}
+@keyframes ping{70%{box-shadow:0 0 0 12px transparent}100%{box-shadow:0 0 0 0 transparent}}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .rv{opacity:1;transform:none}
+  .ecg .beat{stroke-dasharray:none}
+}
+@media (max-width:520px){nav{justify-content:flex-start;flex-wrap:wrap;gap:12px}.hero{padding:52px 0 30px}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<header>
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+  <div class="progress" id="bar"></div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="hero">
+      <h1><span>Vignesh</span> <span>Kumar</span> <span>M</span></h1>
+      <p class="role" id="role" aria-label="Healthcare full-stack .NET developer">Healthcare full-stack .NET developer</p>
+      <p class="lead">I build enterprise healthcare software, lead ASP.NET to .NET Core migrations, and use prompt engineering with Claude AI.</p>
+      <a class="btn" href="#projects">See my projects</a>
+      <a class="btn alt" href="#contact">Get in touch</a>
+      <svg class="ecg" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true">
+        <path class="base" pathLength="1" d="M0 70 H300 L320 70 L335 60 L350 70 H470 L482 78 L496 8 L512 104 L524 66 H650 L668 52 L690 66 H1200"/>
+        <path class="beat" pathLength="1" d="M0 70 H300 L320 70 L335 60 L350 70 H470 L482 78 L496 8 L512 104 L524 66 H650 L668 52 L690 66 H1200"/>
+      </svg>
+    </div>
+
+    <section id="about" class="rv">
+      <h2>About me</h2>
+      <p>I’m a developer with 3 years of experience building enterprise healthcare applications in Thoothukudi, India. I led the move from a legacy ASP.NET application to .NET Core MVC and designed an EHR system used by 1000 concurrent users. I work with C#, ASP.NET, .NET Core MVC, JavaScript and MySQL, and I build HIPAA-compliant workflows.</p>
+      <div class="stats">
+        <div class="stat"><b data-to="1000">1000</b><span>concurrent EHR users</span></div>
+        <div class="stat"><b data-to="40" data-s="%">40%</b><span>better maintainability after migration</span></div>
+        <div class="stat"><b data-to="35" data-s="%">35%</b><span>lower query latency</span></div>
+        <div class="stat"><b data-to="25" data-s="%">25%</b><span>faster API response time</span></div>
+      </div>
+    </section>
+
+    <section id="experience" class="rv">
+      <h2>Experience</h2>
+      <div class="timeline">
+        <h3>Software Developer, Trimed Technologies</h3>
+        <p class="meta">02/2023 – Present · Thoothukudi, Tamil Nadu</p>
+        <ul>
+          <li>Architected an EHR application serving 1000 concurrent users for patient management, appointments and provider workflows.</li>
+          <li>Led the full-stack migration from legacy ASP.NET to .NET Core MVC, improving code maintainability by 40%.</li>
+          <li>Built responsive interfaces with JavaScript, ASP.NET and HTML, improving provider efficiency by about 30%.</li>
+          <li>Designed and optimized MySQL schemas (50 tables) and added indexing that cut query latency by 35%.</li>
+          <li>Built the Trimed Bridge secure messaging and notification module, handling 500 daily messages.</li>
+          <li>Developed RESTful APIs in C# and .NET Core for high-concurrency use, reducing average response time by 25%.</li>
+          <li>Wrote and tested prompts for HIPAA-compliant healthcare use cases, checking LLM output for clinical accuracy.</li>
+          <li>Used prompt engineering with Claude AI to convert 70% of a .NET Core MVC codebase to Python, cutting estimated manual migration time by 40%.</li>
+        </ul>
+        <div class="edu">
+          <h3>Bachelor of Engineering</h3>
+          <p class="meta">Annai Mira College of Engineering and Technology, Vellore · 07/2019 – 06/2023</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="rv">
+      <h2>Projects</h2>
+      <div class="projects">
+        <article class="project">
+          <h3>Electronic Health Record (EHR) System</h3>
+          <p class="meta">02/2020 – Present</p>
+          <p>Enterprise healthcare application for patient records, appointment scheduling and clinical workflows.</p>
+          <ul>
+            <li>Serves hospital operations with 1000 concurrent users and 50 database tables.</li>
+            <li>HIPAA compliant.</li>
+            <li>Currently being migrated from ASP.NET to .NET Core MVC for better scalability.</li>
+          </ul>
+        </article>
+        <article class="project">
+          <h3>Trimed Bridge</h3>
+          <p class="meta">02/2022 – Present</p>
+          <p>A communication platform for healthcare providers and patients.</p>
+          <ul>
+            <li>Secure messaging and notifications with real-time status updates.</li>
+            <li>Handles 500 daily messages with reliable delivery and notification queuing.</li>
+            <li>Encrypts data in transit for HIPAA compliance.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills" class="rv">
+      <h2>Skills</h2>
+      <div>
+        <span class="tag">.NET</span><span class="tag">.NET Core MVC</span><span class="tag">C#</span><span class="tag">ASP.NET</span><span class="tag">JavaScript</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">LINQ</span><span class="tag">MySQL</span><span class="tag">Query optimization</span><span class="tag">Indexing</span><span class="tag">REST APIs</span><span class="tag">Postman</span><span class="tag">HIPAA</span><span class="tag">Prompt engineering</span><span class="tag">Prompt optimization</span>
+      </div>
+    </section>
+
+    <section id="contact" class="rv">
+      <h2>Contact</h2>
+      <p>I’m based in Thoothukudi, India. To work together, email <a href="mailto:vignesh.dev.kumar@gmail.com">vignesh.dev.kumar@gmail.com</a> or call <a href="tel:+919566396065">+91 95663 96065</a>.</p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Vignesh Kumar M</div>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // scroll reveal
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting) return;
+      e.target.classList.add('in'); io.unobserve(e.target);
+      e.target.querySelectorAll('[data-to]').forEach(count);
+    });
+  },{threshold:.12});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+  // count-up
+  function count(el){
+    if(reduce) return;
+    var to=+el.dataset.to, s=el.dataset.s||'', t0=performance.now(), d=1400;
+    (function f(t){
+      var p=Math.min((t-t0)/d,1), v=Math.round(to*(1-Math.pow(1-p,3)));
+      el.textContent=v+s; if(p<1) requestAnimationFrame(f);
+    })(t0);
+  }
+  // typing role
+  var role=document.getElementById('role');
+  if(!reduce){
+    var txt=role.textContent, i=0; role.textContent='';
+    (function type(){ role.textContent=txt.slice(0,++i); if(i<txt.length) setTimeout(type,45); })();
+  }
+  // scroll progress
+  var bar=document.getElementById('bar');
+  function prog(){
+    var h=document.documentElement; var m=h.scrollHeight-h.clientHeight;
+    bar.style.width=(m>0?h.scrollTop/m*100:0)+'%';
+  }
+  addEventListener('scroll',prog,{passive:true}); prog();
+})();
+</script>
+</body>
+</html>
